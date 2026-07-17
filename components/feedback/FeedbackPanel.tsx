@@ -277,6 +277,7 @@ export function FeedbackPanel() {
                 placeholder="A message that felt useful or delightful…"
               />
             </label>
+
             <label>
               Which message felt unnecessary?
               <textarea
@@ -285,14 +286,16 @@ export function FeedbackPanel() {
                 placeholder="A message you could do without…"
               />
             </label>
+
             <label>
               Where would this interface be useful?
               <textarea
                 name="usefulContext"
                 rows={2}
-                placeholder="For example, banking, learning, creative tools…"
+                placeholder="For example, banking, learning, or creative tools…"
               />
             </label>
+
             <label>
               Any other feedback?
               <textarea
@@ -302,22 +305,25 @@ export function FeedbackPanel() {
               />
             </label>
           </div>
+
           {error && (
             <p className="form-error" role="alert">
               {error}
             </p>
           )}
+
           <p className="feedback-privacy">
             Your feedback is stored only in this browser. TalkUI v0.1 does not
             collect personal information or send data to a server.
           </p>
 
-          {!isComplete && (
-            <p className="feedback-incomplete">
-              Complete all experiment tasks before submitting. Current progress:{" "}
-              {completedCount} of {totalTasks}.
-            </p>
-          )}
+          <button
+            className="button button--primary submit-feedback"
+            type="submit"
+          >
+            Submit feedback
+            <Icon name="arrow" size={17} />
+          </button>
         </form>
       )}
     </section>

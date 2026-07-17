@@ -2601,3 +2601,26 @@ textarea:focus-visible {
     grid-column: auto;
   }
 }
+.submit-feedback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 16px;
+  cursor: pointer;
+}
+
+.feedback-form {
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+}
+
+.feedback-privacy {
+  margin: 16px 0 0;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  opacity: 0.65;
+}

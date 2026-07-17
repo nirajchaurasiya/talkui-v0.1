@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/navigation/Icon";
 import { useTalk } from "@/hooks/useTalk";
 import { useExperiment } from "@/context/ExperimentProvider";
+
 export function ActionDemos() {
   const { speak, clearDialogue, theme, setTheme } = useTalk();
   const [deleteOpen, setDeleteOpen] = useState(false);
@@ -18,9 +19,9 @@ export function ActionDemos() {
 
   function startUpload() {
     if (uploadProgress !== null) return;
+
     speak("upload-start");
     setUploadProgress(0);
-    markTask("upload");
   }
 
   useEffect(() => {
@@ -30,12 +31,15 @@ export function ActionDemos() {
       setUploadProgress(next);
       if (next === 100) {
         speak("upload-success");
-        window.setTimeout(() => setUploadProgress(null), 1300);
         markTask("upload");
+
+        window.setTimeout(() => {
+          setUploadProgress(null);
+        }, 1300);
       }
     }, 150);
     return () => window.clearTimeout(timer);
-  }, [speak, uploadProgress]);
+  }, [markTask, speak, uploadProgress]);
 
   function startDownload() {
     if (downloading) return;
@@ -175,10 +179,10 @@ export function ActionDemos() {
           onCancel={() => {
             setDeleteOpen(false);
             clearDialogue();
-            window.setTimeout(() => {
-              speak("delete-cancelled");
-              markTask("upload");
-            }, 0);
+
+            markTask("delete");
+
+            window.setTimeout(() => speak("delete-cancelled"), 0);
           }}
         />
       )}
