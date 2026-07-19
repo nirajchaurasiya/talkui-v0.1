@@ -27,7 +27,8 @@ export function FeedbackPanel() {
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
   const { tasks, completedCount, totalTasks, isComplete } = useExperiment();
-  function submitFeedback(event: FormEvent<HTMLFormElement>) {
+  const [submitting, setSubmitting] = useState(false);
+  async function submitFeedback(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (Object.keys(ratings).length !== statements.length) {
       setError("Please rate all five statements before submitting.");
@@ -65,10 +66,46 @@ export function FeedbackPanel() {
         delayedMessage,
       },
     };
-    writeStored(storageKeys.feedback, [...existing, response]);
+    setSubmitting(true);
     setError("");
-    setSubmitted(true);
-    speak("feedback-success");
+
+    try {
+      const request = await fetch("/api/feedback", {
+        method: "POST",
+
+        headers: {
+          "Content-Type": "application/json",
+        },
+
+        body: JSON.stringify(response),
+      });
+
+      const result = (await request.json()) as {
+        success?: boolean;
+        error?: string;
+      };
+
+      if (!request.ok || !result.success) {
+        throw new Error(result.error ?? "Feedback submission failed.");
+      }
+
+      // Keep a browser copy as a backup.
+      writeStored(storageKeys.feedback, [...existing, response]);
+
+      setSubmitted(true);
+      speak("feedback-success");
+    } catch (submissionError) {
+      console.error(submissionError);
+
+      // Save locally if the database or network is unavailable.
+      writeStored(storageKeys.feedback, [...existing, response]);
+
+      setError(
+        "We could not send your response automatically. It is saved in this browser. Please check your connection and try submitting again.",
+      );
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   function exportFeedback() {
@@ -128,9 +165,10 @@ export function FeedbackPanel() {
           <br />
           when the UI talked?
         </h2>
-        <p>
-          There are no right answers. Negative reactions are just as useful as
-          positive ones. Your response stays on this device.
+        <p className="feedback-privacy">
+          Submitted feedback is sent to the TalkUI researcher and stored in a
+          research database. TalkUI does not request your name, email address,
+          or other sensitive personal information.
         </p>
         <div className="current-condition">
           <span>Test condition</span>
@@ -151,11 +189,6 @@ export function FeedbackPanel() {
       {submitted ? (
         <div className="feedback-thanks">
           <div className="feedback-share">
-            <p>
-              Copy your response and send it through the same channel where you
-              received this prototype.
-            </p>
-
             <button
               type="button"
               className="button button--primary"
@@ -183,10 +216,11 @@ export function FeedbackPanel() {
           <span>
             <Icon name="check" size={28} />
           </span>
-          <h3>Response recorded.</h3>
+          <h3>Feedback submitted.</h3>
+
           <p>
-            Thank you for helping test whether contextual dialogue belongs in
-            everyday software.
+            Your response was successfully sent to the TalkUI researcher. You do
+            not need to copy or send anything else.
           </p>
           <button
             className="button button--ghost"
@@ -313,16 +347,24 @@ export function FeedbackPanel() {
           )}
 
           <p className="feedback-privacy">
-            Your feedback is stored only in this browser. TalkUI v0.1 does not
-            collect personal information or send data to a server.
+            Submitted feedback is sent to the TalkUI researcher and stored in a
+            research database. TalkUI does not request your name, email address,
+            or other sensitive personal information.
           </p>
 
           <button
             className="button button--primary submit-feedback"
             type="submit"
+            disabled={submitting}
           >
-            Submit feedback
-            <Icon name="arrow" size={17} />
+            {submitting ? (
+              "Submitting…"
+            ) : (
+              <>
+                Submit feedback
+                <Icon name="arrow" size={17} />
+              </>
+            )}
           </button>
         </form>
       )}
