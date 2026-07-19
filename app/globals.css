@@ -2805,3 +2805,70 @@ body {
     font-size: 15px;
   }
 }
+.participant-context {
+  margin-bottom: 24px;
+  padding: 18px;
+  border: 1px solid #3a3c35;
+  border-radius: 14px;
+  background: #191a17;
+}
+
+.participant-context label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #f2f2ed;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.participant-context label span {
+  color: #9a9d94;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.participant-context input {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 10px;
+  padding: 11px 13px;
+  border: 1px solid #41433d;
+  border-radius: 10px;
+  color: #f4f3ed;
+  background: #22231f;
+  font-size: 14px;
+}
+
+.participant-context input::placeholder {
+  color: #777a72;
+}
+
+.participant-context input:focus {
+  border-color: #7568ff;
+}
+
+.participant-context p {
+  margin: 9px 0 0;
+  color: #999c93;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+:root[data-theme="light"] .participant-context {
+  border-color: var(--border);
+  background: var(--surface-muted);
+}
+
+:root[data-theme="light"] .participant-context label,
+:root[data-theme="light"] .participant-context input {
+  color: var(--text);
+}
+
+:root[data-theme="light"] .participant-context input {
+  border-color: var(--border);
+  background: var(--surface);
+}

@@ -5,6 +5,9 @@ export const runtime = "nodejs";
 
 interface FeedbackPayload {
   id?: unknown;
+  participant?: {
+    role?: unknown;
+  };
   submittedAt?: unknown;
 
   condition?: {
@@ -133,7 +136,9 @@ export async function POST(request: Request) {
       receivedAt: new Date(),
 
       prototypeVersion: "0.1",
-
+      participant: {
+        role: cleanText(body.participant?.role, 100),
+      },
       condition: {
         personality,
         dialogueMode,

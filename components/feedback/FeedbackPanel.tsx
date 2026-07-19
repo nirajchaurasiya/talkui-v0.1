@@ -50,7 +50,16 @@ export function FeedbackPanel() {
     const response = {
       id: `feedback-${Date.now()}`,
       submittedAt: new Date().toISOString(),
-      condition: { personality, dialogueMode, typingEnabled },
+
+      participant: {
+        role: String(form.get("participantRole") ?? "").trim(),
+      },
+
+      condition: {
+        personality,
+        dialogueMode,
+        typingEnabled,
+      },
       ratings,
       comments: {
         favoriteMessage: String(form.get("favoriteMessage") ?? ""),
@@ -166,9 +175,9 @@ export function FeedbackPanel() {
           when the UI talked?
         </h2>
         <p className="feedback-privacy">
-          Submitted feedback is sent to the TalkUI researcher and stored in a
-          research database. TalkUI does not request your name, email address,
-          or other sensitive personal information.
+          Submitted feedback is sent to the TalkUI researcher. Sharing your role
+          or field is optional. TalkUI does not request sensitive personal
+          information.
         </p>
         <div className="current-condition">
           <span>Test condition</span>
@@ -231,6 +240,26 @@ export function FeedbackPanel() {
         </div>
       ) : (
         <form className="feedback-form" onSubmit={submitFeedback}>
+          <div className="participant-context">
+            <label htmlFor="participantRole">
+              Name or Field
+              <span>Optional</span>
+            </label>
+
+            <input
+              id="participantRole"
+              name="participantRole"
+              type="text"
+              maxLength={100}
+              autoComplete="organization-title"
+              placeholder="Harry, Student"
+            />
+
+            <p>
+              This helps us understand whether different types of users
+              experience TalkUI differently.
+            </p>
+          </div>
           <div className="scale-key">
             <span>Strongly disagree</span>
             <span>Strongly agree</span>
